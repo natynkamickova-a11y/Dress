@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe7">
+  <title>Atelier — Dress Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Atelier home"><span class="brand-mark">✳</span><span>atelier<span class="brand-dot">.</span></span></a>
+      <div class="project-name"><span class="status-dot"></span><span id="saved-status">Untitled creation</span></div>
+      <div class="top-actions">
+        <button class="quiet-button" id="reset-btn" title="Start a fresh design">New design</button>
+        <button class="primary-button" id="save-btn"><span>Save design</span><span class="button-spark">✦</span></button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="left-rail">
+        <div class="rail-heading"><span class="eyebrow">YOUR ATELIER</span><button id="collapse-rail" class="icon-button" aria-label="Collapse inspiration">⌜</button></div>
+        <div class="inspiration-card">
+          <div class="inspiration-art"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-flower">✿</span><span class="art-caption">THE<br>ROMANTIC<br>ERA</span><span class="art-number">No. 04</span></div>
+          <div class="inspiration-copy"><div class="eyebrow">MOODBOARD</div><h2>Romantic<br>Renaissance</h2><p>Soft lilacs, heirloom lace &amp; a little drama.</p><button class="text-link" id="inspire-btn">Use this mood <span>↗</span></button></div>
+        </div>
+        <div class="rail-divider"></div>
+        <div class="rail-section-title"><span class="eyebrow">START WITH A LOOK</span><span class="tiny-count">04</span></div>
+        <div class="look-list">
+          <button class="look-item active" data-look="garden"><span class="look-swatch swatch-garden">✿</span><span><b>Garden party</b><small>Romantic · 3 layers</small></span><span class="look-arrow">↗</span></button>
+          <button class="look-item" data-look="midnight"><span class="look-swatch swatch-midnight">✦</span><span><b>Midnight muse</b><small>Elegant · 3 layers</small></span><span class="look-arrow">↗</span></button>
+          <button class="look-item" data-look="citrus"><span class="look-swatch swatch-citrus">❋</span><span><b>Citrus bloom</b><small>Playful · 3 layers</small></span><span class="look-arrow">↗</span></button>
+          <button class="look-item" data-look="bridal"><span class="look-swatch swatch-bridal">♡</span><span><b>Modern heirloom</b><small>Classic · 3 layers</small></span><span class="look-arrow">↗</span></button>
+        </div>
+        <div class="sidebar-note"><span>✦</span><p>There are no rules in your studio. Make something only you could imagine.</p></div>
+      </aside>
+
+      <section class="stage-area" aria-label="Dress design canvas">
+        <div class="stage-toolbar"><div><span class="eyebrow">DESIGN CANVAS</span><span class="canvas-subtitle">Your creation, your rules.</span></div><div class="stage-tools"><button class="tool-button" id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-label">100%</span><button class="tool-button" id="zoom-in" aria-label="Zoom in">+</button><span class="tool-divider"></span><button class="tool-button" id="fullscreen-btn" aria-label="Presentation mode">⛶</button></div></div>
+        <div class="dress-stage" id="dress-stage">
+          <div class="stage-decor decor-left">✳</div><div class="stage-decor decor-right">✳</div>
+          <div class="stage-tag"><span class="tag-line"></span> YOUR ONE-OF-A-KIND <span class="tag-line"></span></div>
+          <div class="dress-wrap" id="dress-wrap">
+            <svg id="dress-svg" viewBox="0 0 500 680" role="img" aria-label="A dress on a mannequin">
+              <defs>
+                <linearGradient id="fabricShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".27"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#412347" stop-opacity=".18"/></linearGradient>
+                <linearGradient id="skin" x1="0" x2="1"><stop stop-color="#c99572"/><stop offset=".5" stop-color="#e6b995"/><stop offset="1" stop-color="#bb805f"/></linearGradient>
+                <filter id="shadow" x="-.4" y="-.3" width="1.8" height="1.8"><feGaussianBlur stdDeviation="11"/></filter>
+                <pattern id="pinstripe" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M2 0V13" stroke="#fff" stroke-opacity=".23" stroke-width="2"/></pattern>
+              </defs>
+              <ellipse cx="250" cy="633" rx="134" ry="19" fill="#503b38" opacity=".12" filter="url(#shadow)"/>
+              <g class="mannequin"><path d="M230 101h40v38h-40z" fill="url(#skin)"/><path d="M225 103q25 13 50 0l-3 10q-22 14-44 0z" fill="#bd896d" opacity=".45"/><path d="M244 78h12v29h-12z" fill="#88684f"/><ellipse cx="250" cy="76" rx="12" ry="5" fill="#a58463"/><path d="M244 629h12v25h-12z" fill="#96765e"/><path d="M224 651h52v10h-52z" rx="5" fill="#a58a70"/></g>
+              <g id="dress-art"></g>
+              <g id="draw-layer" aria-label="Your custom drawing"></g>
+            </svg>
+          </div>
+          <div class="stage-tip"><span class="tip-icon">↖</span><span>Tap any part of your dress to change its colour</span></div>
+          <button class="stage-photo" id="photo-btn"><span>◎</span> Export look</button>
+        </div>
+        <div class="canvas-footer"><span><span class="live-dot"></span> LIVE PREVIEW</span><span id="piece-count">3 pieces · 1 of 4 looks</span></div>
+      </section>
+
+      <aside class="editor-panel">
+        <div class="editor-header"><div><span class="eyebrow">THE DESIGN ROOM</span><h1>Make it <i>yours.</i></h1></div><button id="help-btn" class="help-button" aria-label="How to use">?</button></div>
+        <div class="tab-bar" role="tablist"><button class="tab active" data-tab="design" role="tab">Design</button><button class="tab" data-tab="details" role="tab">Details</button><button class="tab" data-tab="draw" role="tab">Draw</button></div>
+        <div class="panel-scroll">
+          <section class="tab-content active" id="tab-design">
+            <div class="control-block"><div class="block-heading"><div><span class="eyebrow">01 / SILHOUETTE</span><h3>Choose your shape</h3></div><span class="step-mark">✳</span></div><div class="silhouette-grid">
+              <button class="shape-option selected" data-shape="ballgown"><span class="shape-icon"><svg viewBox="0 0 44 52"><path d="M18 8h8l2 7 7 7-7 4 10 21H6l10-21-7-4 7-7z"/></svg></span><span>Ballgown</span></button>
+              <button class="shape-option" data-shape="a-line"><span class="shape-icon"><svg viewBox="0 0 44 52"><path d="M18 8h8l2 7 7 7-7 4 9 21H7l9-21-7-4 7-7z"/></svg></span><span>A-line</span></button>
+              <button class="shape-option" data-shape="slim"><span class="shape-icon"><svg viewBox="0 0 44 52"><path d="M18 8h8l2 7 7 7-7 4 4 21H12l4-21-7-4 7-7z"/></svg></span><span>Column</span></button>
+              <button class="shape-option" data-shape="tiered"><span class="shape-icon"><svg viewBox="0 0 44 52"><path d="M18 8h8l2 7 7 7-7 4 10 21H6l10-21-7-4 7-7zM11 33h22"/></svg></span><span>Tiered</span></button>
+            </div></div>
+            <div class="control-block color-block"><div class="block-heading"><div><span class="eyebrow">02 / COLOR STORY</span><h3 id="selected-part-name">Skirt · main fabric</h3></div><button class="link-button" id="random-color">Surprise me ↗</button></div>
+              <div class="color-picker-row"><div class="wheel-wrap"><canvas id="color-wheel" width="176" height="176" aria-label="Full color wheel"></canvas><button class="wheel-handle" id="wheel-handle" aria-label="Selected color" tabindex="-1"></button><span class="wheel-center">✳</span></div><div class="color-controls"><div class="hue-readout"><span class="hue-swatch" id="hue-swatch"></span><span><b id="hex-value">#BE91C5</b><small>Selected colour</small></span></div><label class="field-label" for="hex-input">HEX CODE</label><div class="hex-field"><span>#</span><input id="hex-input" maxlength="6" value="BE91C5" aria-label="Hex color value"></div><label class="field-label" for="brightness">LIGHTNESS</label><input type="range" id="brightness" min="35" max="75" value="58"><div class="brightness-labels"><span>Shade</span><span>Glow</span></div></div></div>
+              <div class="swatch-row" aria-label="Suggested colors"><button class="color-swatch" style="--swatch:#be91c5" data-color="#be91c5" title="Orchid"></button><button class="color-swatch" style="--swatch:#e7b9c8" data-color="#e7b9c8" title="Rose"></button><button class="color-swatch" style="--swatch:#849c8a" data-color="#849c8a" title="Sage"></button><button class="color-swatch" style="--swatch:#e5bd72" data-color="#e5bd72" title="Marigold"></button><button class="color-swatch" style="--swatch:#7486a2" data-color="#7486a2" title="Periwinkle"></button><button class="color-swatch" style="--swatch:#f3e5d4" data-color="#f3e5d4" title="Ivory"></button><button class="color-swatch" style="--swatch:#382e43" data-color="#382e43" title="Plum"></button><button class="color-swatch custom-swatch" id="native-color-btn" title="Choose any color">＋<input type="color" id="native-color" value="#be91c5" aria-label="Choose a custom color"></button></div>
+            </div>
+            <div class="control-block part-block"><div class="block-heading"><div><span class="eyebrow">03 / PICK A PIECE</span><h3>Every detail counts</h3></div></div><div class="part-list"><button class="part-item selected" data-part="skirt"><span class="part-icon">◒</span><span><b>Main skirt</b><small>Silk satin · editable</small></span><span class="part-color" style="--part:#be91c5"></span></button><button class="part-item" data-part="bodice"><span class="part-icon">◈</span><span><b>Fitted bodice</b><small>Silk satin · editable</small></span><span class="part-color" style="--part:#e7cbdc"></span></button><button class="part-item" data-part="sleeves"><span class="part-icon">❋</span><span><b>Statement sleeves</b><small>Chiffon · editable</small></span><span class="part-color" style="--part:#d9b8db"></span></button><button class="part-item" data-part="trim"><span class="part-icon">✧</span><span><b>Embroidered trim</b><small>Metallic thread · editable</small><span class="part-color" style="--part:#dbb974"></span></span></button></div></div>
+          </section>
+          <section class="tab-content" id="tab-details">
+            <div class="control-block"><div class="block-heading"><div><span class="eyebrow">01 / THE FINISH</span><h3>Hemline stories</h3></div><span class="step-mark">✧</span></div><p class="section-intro">Give your hem a little something extra. Try them all.</p><div class="pattern-grid">
+              <button class="pattern-option selected" data-pattern="lace"><span class="pattern-art lace-art">⌁⌁⌁⌁</span><b>Heirloom lace</b><small>Romantic scallops</small></button>
+              <button class="pattern-option" data-pattern="ribbon"><span class="pattern-art ribbon-art"><i></i><i></i></span><b>Ribbon bands</b><small>Clean &amp; classic</small></button>
+              <button class="pattern-option" data-pattern="scallop"><span class="pattern-art scallop-art">◡◡◡◡</span><b>Scallop edge</b><small>Sweetly playful</small></button>
+              <button class="pattern-option" data-pattern="stardust"><span class="pattern-art star-art">✧ · ✦ · ✧</span><b>Stardust</b><small>A little magic</small></button>
+              <button class="pattern-option" data-pattern="floral"><span class="pattern-art floral-art">✿ ❀ ✿</span><b>Wildflower</b><small>Hand-picked blooms</small></button>
+              <button class="pattern-option" data-pattern="plain"><span class="pattern-art plain-art">────────</span><b>Understated</b><small>Let the shape speak</small></button>
+            </div></div>
+            <div class="control-block"><div class="block-heading"><div><span class="eyebrow">02 / FINISHING TOUCH</span><h3>Little extras</h3></div></div><div class="toggle-list"><label class="toggle-row"><span class="extra-icon">✦</span><span><b>Delicate sparkle</b><small>A dusting of stardust</small></span><input type="checkbox" id="sparkle-toggle" checked><span class="toggle-ui"></span></label><label class="toggle-row"><span class="extra-icon">♧</span><span><b>Garden embroidery</b><small>Little blooms, by hand</small></span><input type="checkbox" id="flower-toggle" checked><span class="toggle-ui"></span></label><label class="toggle-row"><span class="extra-icon">⌁</span><span><b>Layered underskirt</b><small>For extra twirl</small></span><input type="checkbox" id="layer-toggle" checked><span class="toggle-ui"></span></label></div></div>
+            <div class="note-card"><span>✦</span><p>Tip: your trim colour is its own piece. Select it on the canvas to coordinate.</p></div>
+          </section>
+          <section class="tab-content" id="tab-draw">
+            <div class="control-block"><div class="block-heading"><div><span class="eyebrow">YOUR HAND, YOUR VISION</span><h3>Draw on your dress</h3></div><span class="step-mark">✎</span></div><p class="section-intro">Doodle, sketch, add your signature. Your marks stay right on the fabric.</p>
+              <div class="draw-tools"><button class="draw-tool active" data-draw-tool="brush"><span>✎</span> Brush</button><button class="draw-tool" data-draw-tool="eraser"><span>⌫</span> Eraser</button></div>
+              <div class="draw-color-row"><span class="field-label">INK COLOUR</span><input type="color" id="draw-color" value="#593d5d" aria-label="Drawing ink color"><span id="draw-color-label">Deep plum</span></div>
+              <div class="slider-heading"><label class="field-label" for="brush-size">BRUSH SIZE</label><span id="brush-size-value">5 px</span></div><input type="range" id="brush-size" min="2" max="18" value="5">
+              <div class="draw-actions"><button class="secondary-button" id="undo-draw">↶ Undo</button><button class="secondary-button" id="clear-draw">Clear sketch</button></div>
+              <div class="draw-tip"><span>✦</span><p>Switch to Draw, then sketch directly over the gown. Undo anything you don't love.</p></div>
+            </div>
+            <div class="control-block"><div class="block-heading"><div><span class="eyebrow">A LITTLE INSPIRATION</span><h3>Try a flourish</h3></div></div><div class="flourish-row"><button class="flourish" data-flourish="✿">✿<small>Bloom</small></button><button class="flourish" data-flourish="✧">✧<small>Spark</small></button><button class="flourish" data-flourish="♡">♡<small>Love</small></button><button class="flourish" data-flourish="❋">❋<small>Rosette</small></button></div></div>
+          </section>
+        </div>
+        <footer class="panel-footer"><span><span class="footer-star">✳</span> Made by you, for you.</span><button id="export-btn">Export design <span>↗</span></button></footer>
+      </aside>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="help-modal"><div class="help-modal"><button class="modal-close" id="close-help">×</button><span class="eyebrow">A NOTE FROM THE ATELIER</span><h2>There are no<br><i>wrong turns.</i></h2><p>Choose a silhouette, pick any part of your dress, then use the colour wheel to find your perfect shade. Add a hem detail, draw right on the fabric, and make it completely yours.</p><div class="help-steps"><span><b>01</b> Choose a shape</span><span><b>02</b> Colour your pieces</span><span><b>03</b> Add your own details</span></div><button class="primary-button" id="got-it">Let's create <span>↗</span></button></div></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
